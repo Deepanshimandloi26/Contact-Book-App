@@ -4,12 +4,13 @@ contacts = {}
 while True:
     print('\nContact Book App')
     print('\n1. Create contact')
-    print('\n2. View contact')
+    print('\n2. View a contact')
     print('\n3. Update contact')
     print('\n4. Delete contact')
     print('\n5. Search contact')
     print('\n6. Count contact')
-    print('\n7. Exit')
+    print('\n7. View all contacts') 
+    print('\n8. Exit')
 
     choice = input('Enter your choice =')
     
@@ -58,11 +59,19 @@ while True:
                 found = True
         if not found:
             print('No contact found with this name')
-            
+
     elif choice == '6':
         print(f'Total contacts in your book: {len(contacts)}')
         
     elif choice == '7':
+        print("\nList of all contacts saved:")
+        if contacts:
+            for name, contact in contacts.items():
+                print(f'Name: {name}, Age: {contact["age"]}, Email: {contact["email"]}, Mobile: {contact["mobile"]}')
+        else:
+            print("No contacts saved yet.")
+    
+    elif choice == '8':
         print('Goodbye... Closing the program')
         break
     
